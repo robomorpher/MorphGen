@@ -1,0 +1,70 @@
+lock_joint_names:
+  - joint_from_gripper_base_to_left_finger
+  - joint_from_gripper_base_to_right_finger
+
+collision_link_names:
+  - gripper_base
+  - gripper_left_finger
+  - gripper_right_finger
+
+collision_ignore:
+  gripper_base:
+    - gripper_left_finger
+    - gripper_right_finger
+  gripper_left_finger:
+    - gripper_base
+    - gripper_right_finger
+  gripper_right_finger:
+    - gripper_base
+    - gripper_left_finger
+
+collision_spheres:
+  gripper_base:
+    - "center": [0.037, 0.003, 0.007]
+      "radius": 0.02889
+    - "center": [0.036, -0.002, -0.009]
+      "radius": 0.02889
+    - "center": [0.035, -0.009, 0.0]
+      "radius": 0.02889
+    - "center": [0.037, 0.009, 0.004]
+      "radius": 0.02808
+    - "center": [0.039, 0.008, -0.009]
+      "radius": 0.02645
+  gripper_left_finger:
+    - "center": [-0.007, 0.0, -0.012]
+      "radius": 0.01357
+    - "center": [-0.007, -0.003, 0.018]
+      "radius": 0.01357
+    - "center": [0.019, -0.01, -0.015]
+      "radius": 0.01
+    - "center": [0.022, -0.009, 0.004]
+      "radius": 0.01
+    - "center": [0.041, -0.014, -0.004]
+      "radius": 0.01
+    - "center": [0.062, -0.019, -0.002]
+      "radius": 0.005
+    - "center": [0.052, -0.021, 0.0]
+      "radius": 0.005
+  gripper_right_finger:
+    - "center": [0.065, 0.021, -0.0]
+      "radius": 0.005
+    - "center": [0.054, 0.02, 0.003]
+      "radius": 0.005
+    - "center": [0.054, 0.021, -0.006]
+      "radius": 0.005
+    - "center": [0.001, 0.004, 0.016]
+      "radius": 0.01357
+    - "center": [0.002, 0.007, -0.016]
+      "radius": 0.01272
+    - "center": [0.038, 0.016, -0.002]
+      "radius": 0.01
+    - "center": [0.021, 0.012, -0.009]
+      "radius": 0.01
+    - "center": [0.019, 0.011, 0.005]
+      "radius": 0.01
+
+gripper_name: 
+  - base: "joint_from_gripper_base_to_left_finger"
+    mimic: [["joint_from_gripper_base_to_right_finger", 1., 0.]]
+gripper_bias: 0.19
+gripper_scale: [-0.01, 0.04]

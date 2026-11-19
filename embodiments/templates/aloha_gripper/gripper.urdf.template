@@ -1,0 +1,129 @@
+<!-- gripper template begin here -->
+
+<link name="gripper_base">
+    <inertial>
+        <origin xyz="0.038317562848284 -4.45000434657139E-05 0.00355875192843721" rpy="0 0 0" />
+        <mass value="0.142880100739169" />
+        <inertia
+            ixx="9.84190386012445E-05"
+            ixy="9.90777828593097E-08"
+            ixz="2.38841662850396E-07"
+            iyy="3.95328645641678E-05"
+            iyz="2.8992956673539E-07"
+            izz="8.4711562610471E-05" />
+    </inertial>
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_base.dae" />
+        </geometry>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_base.STL" />
+        </geometry>
+    </collision>
+</link>
+
+<joint name="joint_from_arm_to_gripper_base" type="fixed">
+    <origin xyz="_ _ _" rpy="_ _ _" />
+    <parent link="_last_link_" />
+    <child link="gripper_base" />
+    <axis xyz="1 0 0" />
+    <limit lower="-10" upper="10" effort="100" velocity="1" />
+</joint>
+<link name="gripper_left_finger">
+    <inertial>
+        <origin xyz="0.00626222055030923 -0.00713411663149576 -0.00289898514345116" rpy="0 0 0" />
+        <mass value="0.0264779585598598" />
+        <inertia
+            ixx="8.79642526953154E-06"
+            ixy="3.0244685599285E-06"
+            ixz="-5.99353466596085E-07"
+            iyy="1.48519274221679E-05"
+            iyz="1.31550651321036E-07"
+            izz="1.1114142640444E-05" />
+    </inertial>
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_left_finger.dae" />
+        </geometry>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_left_finger.STL" />
+        </geometry>
+    </collision>
+</link>
+
+<joint name="joint_from_gripper_base_to_left_finger" type="prismatic">
+    <origin xyz="0.08457 0.024493 -0.00010349" rpy="0 0 0" />
+    <parent link="gripper_base" />
+    <child link="gripper_left_finger" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1" />
+</joint>
+
+<link name="gripper_right_finger">
+    <inertial>
+        <origin xyz="0.00626222057480438 0.00713411644936678 0.00145300478837504" rpy="0 0 0" />
+        <mass value="0.0264779581346586" />
+        <inertia
+            ixx="9.01311523396113E-06"
+            ixy="-3.02446856817399E-06"
+            ixz="1.52593574709739E-06"
+            iyy="1.50686174477573E-05"
+            iyz="5.73251417689975E-07"
+            izz="1.11141426397578E-05" />
+    </inertial>
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_right_finger.dae" />
+        </geometry>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/gripper_right_finger.STL" />
+        </geometry>
+    </collision>
+</link>
+<joint name="joint_from_gripper_base_to_right_finger" type="prismatic">
+    <origin xyz="0.08457 -0.024496 -0.00010354" rpy="0 0 0" />
+    <parent link="gripper_base" />
+    <child link="gripper_right_finger" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="0.04765" effort="100" velocity="1" />
+</joint>
+
+<!-- camera is here -->
+<link name="camera_base">
+    <visual>
+        <origin rpy="0 1.57079632679 -1.57079632679" xyz="0.03 -0.045 -0.023" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/camera_base.glb" />
+        </geometry>
+    </visual>
+</link>
+<joint name="hand_to_camera_mount" type="fixed">
+    <parent link="gripper_base" />
+    <child link="camera_base" />
+    <origin rpy="3.14159265359 -1.57079632679 -1.57079632679" xyz="0 0 0" />
+</joint>
+<link name="camera">
+    <visual>
+        <origin rpy="1.57079632679 0 1.57079632679" xyz="0.03 0.0 -0.01" />
+        <geometry>
+            <mesh filename="../../templates/aloha_gripper/d435.dae" />
+        </geometry>
+    </visual>
+</link>
+<joint name="camera_joint" type="fixed">
+    <parent link="camera_base" />
+    <child link="camera" />
+    <origin rpy="1.57079632679 0 -1.57079632679" xyz="0.042 -0.05 0.0" />
+</joint>

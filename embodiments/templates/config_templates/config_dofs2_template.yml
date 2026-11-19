@@ -1,0 +1,50 @@
+urdf_path: "./single_arm.urdf"
+joint_stiffness: 1000
+joint_damping: 200
+gripper_stiffnes: 1000
+gripper_damping: 200
+dof: 2
+move_group: ["link_1","link_1"]
+ee_joints: ["joint_1","joint_1"]
+arm_joints_name: [['joint_0', 'joint_1'],
+                  ['joint_0', 'joint_1']]
+gripper_name: null
+gripper_bias: null
+gripper_scale: null
+homestate: [[0, 0], [0, 0]]
+delta_matrix: [[0,0,1],[0,1,0],[-1,0,0]]
+global_trans_matrix: null
+robot_pose: [[0, -0.45, 0.75, 0.707107, 0, 0, 0.707107]]
+planner: "curobo"
+dual_arm: False
+rotate_lim: [0, 1]
+grasp_perfect_direction: ['front_right', 'front_left']
+static_camera_list: 
+- name: head_camera
+  type: D435
+  position:
+  - -0.032
+  - -0.45
+  - 1.35
+  forward:
+  - 0
+  - 0.6
+  - -0.8
+  left:
+  - -1
+  - 0
+  - 0
+- name: front_camera
+  type: D435
+  position:
+  - 0
+  - -0.45
+  - 0.85
+  forward:
+  - 0
+  - 1
+  - -0.1
+  left:
+  - -1
+  - 0
+  - 0

@@ -1,0 +1,2 @@
+# Compatibility path for existing installations.
+-r ../requirements.txt
